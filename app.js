@@ -2,6 +2,21 @@
    SPARKFLOW APPLICATION LOGIC
    ========================================================================== */
 
+// --- GLOBAL RUNTIME ERROR CAPTURE ---
+window.onerror = function(message, source, lineno, colno, error) {
+    // Attempt to show error as toast alert
+    const container = document.getElementById('toast-container');
+    if (container) {
+        const toast = document.createElement('div');
+        toast.className = 'toast toast-error';
+        toast.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Error: ${message} (Line ${lineno})`;
+        container.appendChild(toast);
+    } else {
+        alert(`Runtime Error: ${message} on line ${lineno}`);
+    }
+    return false;
+};
+
 // --- DATA MODEL INITIALIZATION ---
 let state = {
     role: 'client', // client, b2b, pro
@@ -75,6 +90,15 @@ function loadData() {
         state.vaultExpenses = JSON.parse(localStorage.getItem('sf_vault_expenses') || '[]');
         state.documents = JSON.parse(localStorage.getItem('sf_documents') || '[]');
         state.vaultPin = localStorage.getItem('sf_vault_pin') || '1234';
+
+        // Safe Fallbacks for empty database logs
+        if (state.electricians.length === 0) state.electricians = DEFAULT_ELECTRICIANS;
+        if (state.clients.length === 0) state.clients = DEFAULT_CLIENTS;
+        if (state.inventory.length === 0) state.inventory = DEFAULT_INVENTORY;
+        if (state.jobs.length === 0) state.jobs = DEFAULT_JOBS;
+        if (state.invoices.length === 0) state.invoices = DEFAULT_INVOICES;
+        if (state.tenders.length === 0) state.tenders = DEFAULT_TENDERS;
+        if (state.documents.length === 0) state.documents = DEFAULT_DOCUMENTS;
     } else {
         // Initial setup
         state.electricians = DEFAULT_ELECTRICIANS;
@@ -370,17 +394,17 @@ function renderTenders() {
             <div>
                 <div class="tender-header">
                     <div>
-                        <h3 class="tender-title">${t.title}</h3>
-                        <span class="tender-company">${t.company}</span>
+                        <h3 class="tender-title">${t.title || 'Untitled Project'}</h3>
+                        <span class="tender-company">${t.company || 'Unknown Company'}</span>
                     </div>
-                    <span class="tender-budget">$${t.budget.toLocaleString()}</span>
+                    <span class="tender-budget">$${(t.budget || 0).toLocaleString()}</span>
                 </div>
-                <p class="tender-desc">${t.scope}</p>
+                <p class="tender-desc">${t.scope || 'No description provided.'}</p>
             </div>
             <div>
                 <div class="tender-meta">
-                    <span><i class="fa-solid fa-map-marker-alt"></i> ${t.location}</span>
-                    <span><i class="fa-solid fa-clock"></i> ${t.duration}</span>
+                    <span><i class="fa-solid fa-map-marker-alt"></i> ${t.location || 'N/A'}</span>
+                    <span><i class="fa-solid fa-clock"></i> ${t.duration || 'N/A'}</span>
                 </div>
                 <button class="btn btn-primary btn-block mt-3" onclick="openBidModal('${t.id}')">
                     <i class="fa-solid fa-gavel"></i> Place Bid Proposal
@@ -396,8 +420,8 @@ function openBidModal(tenderId) {
     if (!tender) return;
     
     document.getElementById('bid-tender-id').value = tender.id;
-    document.getElementById('bid-project-title').value = tender.title;
-    document.getElementById('bid-amount').value = tender.budget;
+    document.getElementById('bid-project-title').value = tender.title || '';
+    document.getElementById('bid-amount').value = tender.budget || 0;
     document.getElementById('modal-b2b-bid').classList.add('active');
 }
 
@@ -448,8 +472,20 @@ let earningsChartInstance = null;
 let jobTypeChartInstance = null;
 
 function loadProCharts() {
+    if (typeof Chart === 'undefined') {
+        console.warn('Chart.js is not loaded yet. Retrying in 500ms...');
+        setTimeout(loadProCharts, 500);
+        return;
+    }
+    const earningsCanvas = document.getElementById('earningsChart');
+    const jobTypeCanvas = document.getElementById('jobTypeChart');
+    if (!earningsCanvas || !jobTypeCanvas) {
+        console.warn('Chart canvas elements not found in DOM yet.');
+        return;
+    }
+
     // 1. Earnings Trend Chart (Line)
-    const earningsCtx = document.getElementById('earningsChart').getContext('2d');
+    const earningsCtx = earningsCanvas.getContext('2d');
     if (earningsChartInstance) {
         earningsChartInstance.destroy();
     }
@@ -480,7 +516,7 @@ function loadProCharts() {
     });
 
     // 2. Job Distribution Chart (Donut)
-    const jobCtx = document.getElementById('jobTypeChart').getContext('2d');
+    const jobCtx = jobTypeCanvas.getContext('2d');
     if (jobTypeChartInstance) {
         jobTypeChartInstance.destroy();
     }
