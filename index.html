@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkFlow - Electrician Data Storage, Connect & Private Vault</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS Style -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme">
+    <!-- Background Glows -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="assets/logo.png" alt="SparkFlow Logo" class="app-logo-img" onerror="this.style.display='none'">
+                <div class="logo-text">
+                    <span class="logo-spark">Spark</span><span class="logo-flow">Flow</span>
+                    <span class="logo-badge">PRO</span>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <!-- Client Portal Navigation -->
+                <div class="nav-group client-nav" id="client-nav-links">
+                    <a href="#client-home" class="nav-link active" data-target="client-home"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="#client-electricians" class="nav-link" data-target="client-electricians"><i class="fa-solid fa-user-tie"></i> Electricians</a>
+                    <a href="#client-request" class="nav-link" data-target="client-request"><i class="fa-solid fa-file-signature"></i> Book Service</a>
+                    <a href="#client-bookings" class="nav-link" data-target="client-bookings"><i class="fa-solid fa-receipt"></i> My Bookings</a>
+                </div>
+
+                <!-- B2B Connect Navigation -->
+                <div class="nav-group b2b-nav hidden" id="b2b-nav-links">
+                    <a href="#b2b-tenders" class="nav-link active" data-target="b2b-tenders"><i class="fa-solid fa-briefcase"></i> Active Tenders</a>
+                    <a href="#b2b-post" class="nav-link" data-target="b2b-post"><i class="fa-solid fa-file-invoice"></i> Post Contract</a>
+                    <a href="#b2b-my-bids" class="nav-link" data-target="b2b-my-bids"><i class="fa-solid fa-gavel"></i> Submitted Bids</a>
+                </div>
+
+                <!-- Pro Dashboard Navigation -->
+                <div class="nav-group pro-nav hidden" id="pro-nav-links">
+                    <a href="#pro-overview" class="nav-link active" data-target="pro-overview"><i class="fa-solid fa-chart-line"></i> Overview</a>
+                    <a href="#pro-jobs" class="nav-link" data-target="pro-jobs"><i class="fa-solid fa-list-check"></i> Job Board</a>
+                    <a href="#pro-clients" class="nav-link" data-target="pro-clients"><i class="fa-solid fa-users"></i> Clients</a>
+                    <a href="#pro-inventory" class="nav-link" data-target="pro-inventory"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
+                    <a href="#pro-invoices" class="nav-link" data-target="pro-invoices"><i class="fa-solid fa-file-invoice-dollar"></i> Invoices</a>
+                    <a href="#pro-cloud" class="nav-link" data-target="pro-cloud"><i class="fa-solid fa-cloud text-cyan"></i> Cloud Storage</a>
+                    <a href="#pro-vault" class="nav-link vault-tab" data-target="pro-vault"><i class="fa-solid fa-vault text-amber"></i> Private Vault</a>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <div class="theme-toggle" id="theme-toggle-btn" title="Toggle Light/Dark Mode">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <!-- Role Switcher -->
+                <div class="role-selector-container">
+                    <select id="role-selector" class="role-select">
+                        <option value="client">Client Portal</option>
+                        <option value="b2b">B2B Connect Hub</option>
+                        <option value="pro">Electrician Pro</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+
+        <!-- ================= CLIENT PORTAL VIEWS ================= -->
+        <div id="client-portal" class="portal-container active">
+            
+            <!-- VIEW: CLIENT HOME -->
+            <section id="client-home" class="view-section active">
+                <div class="hero-container">
+                    <div class="hero-text">
+                        <h1 class="hero-title">Instant Electrical Solutions at Your Fingertips</h1>
+                        <p class="hero-subtitle">Connect with certified, top-rated electricians in your area. Track your bookings, request urgent repairs, and access past invoices with ease.</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary btn-lg trigger-nav" data-target="client-request">
+                                <i class="fa-solid fa-bolt"></i> Book Service Now
+                            </button>
+                            <button class="btn btn-secondary btn-lg trigger-nav" data-target="client-electricians">
+                                <i class="fa-solid fa-user-tie"></i> View Specialists
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-stats-cards">
+                        <div class="hero-stat-card">
+                            <div class="card-icon"><i class="fa-solid fa-user-shield text-cyan"></i></div>
+                            <h3>100% Certified</h3>
+                            <p>Fully licensed & vetted pros</p>
+                        </div>
+                        <div class="hero-stat-card">
+                            <div class="card-icon"><i class="fa-solid fa-clock-rotate-left text-amber"></i></div>
+                            <h3>24/7 Response</h3>
+                            <p>For critical emergencies</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency Banner -->
+                <div class="emergency-banner">
+                    <div class="banner-icon"><i class="fa-solid fa-triangle-exclamation animate-pulse"></i></div>
+                    <div class="banner-body">
+                        <h4>Have an Electrical Emergency?</h4>
+                        <p>Power outage, smoking panels, or water-damaged outlets? Book instantly with "Emergency" priority.</p>
+                    </div>
+                    <button class="btn btn-danger trigger-nav" data-target="client-request">Emergency Booking</button>
+                </div>
+            </section>
+
+            <!-- VIEW: ELECTRICIAN DIRECTORY -->
+            <section id="client-electricians" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Our Certified Specialists</h2>
+                        <p class="section-desc">Connect with the right specialist for your specific electrical needs.</p>
+                    </div>
+                </div>
+                <div class="electricians-grid" id="electricians-list">
+                    <!-- Electrician cards loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- VIEW: SERVICE REQUEST -->
+            <section id="client-request" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Schedule Electrical Service</h2>
+                        <p class="section-desc">Provide details about your issue, and we will match you with a certified electrician.</p>
+                    </div>
+                </div>
+                
+                <div class="booking-layout">
+                    <form id="service-request-form" class="glass-form">
+                        <h3 class="form-title"><i class="fa-solid fa-calendar-plus text-cyan"></i> Service Details</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="req-name">Your Full Name</label>
+                                <input type="text" id="req-name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-phone">Phone Number</label>
+                                <input type="tel" id="req-phone" required placeholder="(555) 000-0000">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="req-email">Email Address</label>
+                                <input type="email" id="req-email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="req-urgency">Urgency Level</label>
+                                <select id="req-urgency">
+                                    <option value="low">Low (Standard Maintenance)</option>
+                                    <option value="medium" selected>Medium (Fix soon)</option>
+                                    <option value="emergency">High (Emergency Response)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="req-address">Job Site Address</label>
+                            <input type="text" id="req-address" required placeholder="123 Main St, Anytown, ST">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="req-type">Issue / Service Category</label>
+                                <select id="req-type">
+                                    <option value="Wiring & Rewiring">Wiring & Rewiring</option>
+                                    <option value="Short Circuit / Outage">Short Circuit / Outage</option>
+                                    <option value="Smart Home Installation">Smart Home Installation</option>
+                                    <option value="Lighting & Fixtures">Lighting & Fixtures</option>
+                                    <option value="Breaker Panel Upgrade">Breaker Panel Upgrade</option>
+                                    <option value="Safety Inspection">Safety Inspection</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="req-date">Preferred Date & Time</label>
+                                <input type="datetime-local" id="req-date" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="req-desc">Describe the Issue</label>
+                            <textarea id="req-desc" rows="4" required placeholder="Describe outlets, breakers, fixtures, or specific electrical issues..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="req-electrician">Select Preferred Electrician (Optional)</label>
+                            <select id="req-electrician">
+                                <option value="any">Auto-match (Fastest Response)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-paper-plane"></i> Submit Booking Request</button>
+                    </form>
+
+                    <div class="booking-info-sidebar">
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-shield-heart text-cyan"></i></div>
+                            <h4>Safety First Guarantee</h4>
+                            <p>All electricians strictly comply with national and local electrical safety regulations (NEC).</p>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-receipt text-amber"></i></div>
+                            <h4>Transparent Pricing</h4>
+                            <p>Get a detailed electronic invoice outlining parts, materials, and labor hourly rates before payment.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: MY BOOKINGS -->
+            <section id="client-bookings" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">My Service Bookings</h2>
+                        <p class="section-desc">Track active service appointments and review past completions.</p>
+                    </div>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Date & Time</th>
+                                <th>Issue Type</th>
+                                <th>Assigned Pro</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Invoice</th>
+                            </tr>
+                        </thead>
+                        <tbody id="client-bookings-list"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= B2B CONNECT HUB VIEWS ================= -->
+        <div id="b2b-portal" class="portal-container hidden">
+            
+            <!-- VIEW: B2B TENDERS -->
+            <section id="b2b-tenders" class="view-section active">
+                <div class="section-header flex-header">
+                    <div>
+                        <h2 class="section-title">Commercial Contracts & B2B Tenders</h2>
+                        <p class="section-desc">Browse large-scale projects posted by businesses and corporations.</p>
+                    </div>
+                    <button class="btn btn-primary trigger-nav" data-target="b2b-post"><i class="fa-solid fa-file-signature"></i> Post a Tender</button>
+                </div>
+                <div class="tenders-grid" id="tenders-list">
+                    <!-- Loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- VIEW: POST TENDER -->
+            <section id="b2b-post" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Post Commercial Project / Tender</h2>
+                        <p class="section-desc">Create details for building wiring, sub-station servicing, or bulk construction contracts.</p>
+                    </div>
+                </div>
+                <form id="b2b-post-form" class="glass-form max-width-md">
+                    <h3 class="form-title"><i class="fa-solid fa-building text-amber"></i> Project Specifications</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="b2b-company">Company / Organization</label>
+                            <input type="text" id="b2b-company" required placeholder="Nova Corp Building Management">
+                        </div>
+                        <div class="form-group">
+                            <label for="b2b-title">Project Title</label>
+                            <input type="text" id="b2b-title" required placeholder="Office Building LED Retrofitting">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="b2b-budget">Project Budget ($)</label>
+                            <input type="number" id="b2b-budget" required min="100" placeholder="15000">
+                        </div>
+                        <div class="form-group">
+                            <label for="b2b-duration">Estimated Duration</label>
+                            <input type="text" id="b2b-duration" required placeholder="3 Weeks">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="b2b-location">Site Location</label>
+                            <input type="text" id="b2b-location" required placeholder="744 Technology Parkway, Suite B">
+                        </div>
+                        <div class="form-group">
+                            <label for="b2b-contact">Contact Email</label>
+                            <input type="email" id="b2b-contact" required placeholder="facilities@novacorp.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="b2b-scope">Scope of Work</label>
+                        <textarea id="b2b-scope" rows="5" required placeholder="Provide specifications, material standards, certifications required, and milestones..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Publish Tender Listing</button>
+                </form>
+            </section>
+
+            <!-- VIEW: SUBMITTED BIDS -->
+            <section id="b2b-my-bids" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Submitted Commercial Proposals</h2>
+                        <p class="section-desc">Check status and review details of bids submitted to active B2B contracts.</p>
+                    </div>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Bid ID</th>
+                                <th>Project Title</th>
+                                <th>Company</th>
+                                <th>Your Bid Amount</th>
+                                <th>Proposal Details</th>
+                                <th>Date Submitted</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="b2b-bids-list">
+                            <!-- Dynamically loaded -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= ELECTRICIAN PRO VIEWS ================= -->
+        <div id="pro-portal" class="portal-container hidden">
+            
+            <!-- VIEW: PRO OVERVIEW -->
+            <section id="pro-overview" class="view-section">
+                <div class="section-header flex-header">
+                    <div>
+                        <h2 class="section-title">Dashboard Overview</h2>
+                        <p class="section-desc">Real-time financials, task metrics, and business activities.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-quick-job"><i class="fa-solid fa-plus"></i> Quick Job Entry</button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-box card-cyan">
+                        <div class="stat-content">
+                            <span class="stat-title">Total Revenue</span>
+                            <h2 class="stat-value" id="stat-revenue">$0.00</h2>
+                            <span class="stat-label text-cyan"><i class="fa-solid fa-chart-line"></i> Cumulative earnings</span>
+                        </div>
+                        <div class="stat-icon"><i class="fa-solid fa-wallet"></i></div>
+                    </div>
+                    <div class="stat-box card-amber">
+                        <div class="stat-content">
+                            <span class="stat-title">Active Jobs</span>
+                            <h2 class="stat-value" id="stat-active-jobs">0</h2>
+                            <span class="stat-label text-amber"><i class="fa-solid fa-spinner"></i> In progress/scheduled</span>
+                        </div>
+                        <div class="stat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    </div>
+                    <div class="stat-box card-purple">
+                        <div class="stat-content">
+                            <span class="stat-title">Completed Jobs</span>
+                            <h2 class="stat-value" id="stat-completed-jobs">0</h2>
+                            <span class="stat-label text-purple"><i class="fa-solid fa-check-circle"></i> Handled successfully</span>
+                        </div>
+                        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <div class="stat-box card-red">
+                        <div class="stat-content">
+                            <span class="stat-title">Low Stock Alert</span>
+                            <h2 class="stat-value" id="stat-low-stock">0</h2>
+                            <span class="stat-label text-red"><i class="fa-solid fa-triangle-exclamation"></i> Items needing restock</span>
+                        </div>
+                        <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
+                    </div>
+                </div>
+
+                <div class="analytics-layout">
+                    <div class="glass-card chart-container">
+                        <h3>Earnings Trend</h3>
+                        <canvas id="earningsChart"></canvas>
+                    </div>
+                    <div class="glass-card chart-container">
+                        <h3>Job Type Distribution</h3>
+                        <canvas id="jobTypeChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: JOB KANBAN BOARD -->
+            <section id="pro-jobs" class="view-section">
+                <div class="section-header flex-header">
+                    <div>
+                        <h2 class="section-title">Job Management Board</h2>
+                        <p class="section-desc">Manage job states from client intake to completion & invoicing.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-job"><i class="fa-solid fa-plus"></i> Create New Job</button>
+                </div>
+
+                <div class="kanban-board">
+                    <div class="kanban-column" id="col-pending">
+                        <div class="kanban-header badge-cyan">
+                            <span>Pending Review</span>
+                            <span class="count-badge" id="count-pending">0</span>
+                        </div>
+                        <div class="kanban-cards" id="cards-pending"></div>
+                    </div>
+                    <div class="kanban-column" id="col-scheduled">
+                        <div class="kanban-header badge-amber">
+                            <span>Scheduled</span>
+                            <span class="count-badge" id="count-scheduled">0</span>
+                        </div>
+                        <div class="kanban-cards" id="cards-scheduled"></div>
+                    </div>
+                    <div class="kanban-column" id="col-progress">
+                        <div class="kanban-header badge-purple">
+                            <span>In Progress</span>
+                            <span class="count-badge" id="count-progress">0</span>
+                        </div>
+                        <div class="kanban-cards" id="cards-progress"></div>
+                    </div>
+                    <div class="kanban-column" id="col-completed">
+                        <div class="kanban-header badge-green">
+                            <span>Completed</span>
+                            <span class="count-badge" id="count-completed">0</span>
+                        </div>
+                        <div class="kanban-cards" id="cards-completed"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: CLIENTS DATABASE -->
+            <section id="pro-clients" class="view-section">
+                <div class="section-header flex-header">
+                    <div>
+                        <h2 class="section-title">Client Directory & Storage</h2>
+                        <p class="section-desc">Manage client profiles, records, and service history.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-client"><i class="fa-solid fa-user-plus"></i> Add Client</button>
+                </div>
+                <div class="search-bar-container glass-card">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="client-search" placeholder="Search clients...">
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Contact Information</th>
+                                <th>Address</th>
+                                <th>Jobs Completed</th>
+                                <th>Total Spent</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pro-clients-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW: INVENTORY -->
+            <section id="pro-inventory" class="view-section">
+                <div class="section-header flex-header">
+                    <div>
+                        <h2 class="section-title">Inventory Tracker</h2>
+                        <p class="section-desc">Manage materials, stock quantities, and retail pricing.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-add-inventory"><i class="fa-solid fa-plus"></i> Add Stock Item</button>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Item Name</th>
+                                <th>Category</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pro-inventory-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW: INVOICES -->
+            <section id="pro-invoices" class="view-section">
+                <div class="section-header flex-header">
+                    <div>
+                        <h2 class="section-title">Invoice Storage</h2>
+                        <p class="section-desc">Review billing records and payments.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-create-invoice"><i class="fa-solid fa-file-invoice-dollar"></i> Manual Invoice</button>
+                </div>
+                <div class="glass-card table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Client</th>
+                                <th>Job ID</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pro-invoices-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- VIEW: PRIVATE VAULT -->
+            <section id="pro-vault" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-vault text-amber"></i> Personal Secure Storage</h2>
+                        <p class="section-desc">Password-protected local vault for private notes, licensing files, and corporate credentials.</p>
+                    </div>
+                </div>
+
+                <!-- PIN Lock Screen -->
+                <div id="vault-lockscreen" class="vault-lock-overlay">
+                    <div class="pin-box glass-card">
+                        <div class="pin-header">
+                            <i class="fa-solid fa-lock pin-lock-icon"></i>
+                            <h3>Vault Encrypted</h3>
+                            <p>Enter private security PIN to unlock</p>
+                        </div>
+                        <div class="pin-dots">
+                            <span class="pin-dot"></span>
+                            <span class="pin-dot"></span>
+                            <span class="pin-dot"></span>
+                            <span class="pin-dot"></span>
+                        </div>
+                        <div class="pin-pad">
+                            <button class="pin-btn" onclick="enterDigit('1')">1</button>
+                            <button class="pin-btn" onclick="enterDigit('2')">2</button>
+                            <button class="pin-btn" onclick="enterDigit('3')">3</button>
+                            <button class="pin-btn" onclick="enterDigit('4')">4</button>
+                            <button class="pin-btn" onclick="enterDigit('5')">5</button>
+                            <button class="pin-btn" onclick="enterDigit('6')">6</button>
+                            <button class="pin-btn" onclick="enterDigit('7')">7</button>
+                            <button class="pin-btn" onclick="enterDigit('8')">8</button>
+                            <button class="pin-btn" onclick="enterDigit('9')">9</button>
+                            <button class="pin-btn pin-clear" onclick="clearPin()">Clear</button>
+                            <button class="pin-btn" onclick="enterDigit('0')">0</button>
+                            <button class="pin-btn pin-submit" onclick="submitPin()">Enter</button>
+                        </div>
+                        <p class="pin-hint">Default PIN: 1234</p>
+                    </div>
+                </div>
+
+                <!-- Unlocked Vault Content -->
+                <div id="vault-content" class="vault-unlocked-body hidden">
+                    <div class="vault-actions-bar">
+                        <button class="btn btn-secondary" onclick="lockVault()"><i class="fa-solid fa-lock"></i> Lock Vault</button>
+                        <button class="btn btn-danger" onclick="changeVaultPin()"><i class="fa-solid fa-key"></i> Change PIN</button>
+                    </div>
+
+                    <div class="vault-tabs-nav">
+                        <button class="vault-sub-tab active" data-vault-target="vault-notes">Private Notes & Logins</button>
+                        <button class="vault-sub-tab" data-vault-target="vault-expenses">Expense & Cash Ledger</button>
+                    </div>
+
+                    <!-- Vault Panel: Notes -->
+                    <div id="vault-notes" class="vault-panel active">
+                        <div class="panel-header">
+                            <h3>Secure Notes</h3>
+                            <button class="btn btn-primary btn-sm" id="btn-add-vault-note"><i class="fa-solid fa-plus"></i> New Secure Note</button>
+                        </div>
+                        <div class="vault-notes-grid" id="vault-notes-list">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Vault Panel: Expenses -->
+                    <div id="vault-expenses" class="vault-panel">
+                        <div class="panel-header">
+                            <h3>Private Expenses</h3>
+                            <button class="btn btn-primary btn-sm" id="btn-add-vault-expense"><i class="fa-solid fa-plus"></i> Add Business Expense</button>
+                        </div>
+                        <div class="glass-card table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vault-expenses-list">
+                                    <!-- Loaded dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: CLOUD STORAGE -->
+            <section id="pro-cloud" class="view-section">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title"><i class="fa-solid fa-cloud text-cyan"></i> Cloud Document Storage</h2>
+                        <p class="section-desc">Upload, organize, and store blueprints, cash ledger summaries, bills, and wiring schemas.</p>
+                    </div>
+                </div>
+
+                <div class="booking-layout">
+                    <!-- Upload Box -->
+                    <form id="doc-upload-form" class="glass-form">
+                        <h3 class="form-title"><i class="fa-solid fa-cloud-arrow-up text-cyan"></i> Upload New Document</h3>
+                        
+                        <div class="form-group">
+                            <label for="doc-file-input">Select Document File (JPG, PNG, PDF, DOC, TXT)</label>
+                            <input type="file" id="doc-file-input" required accept=".png,.jpg,.jpeg,.pdf,.doc,.docx,.txt">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="doc-name">Document Label / Name</label>
+                                <input type="text" id="doc-name" required placeholder="e.g. Ground Floor Pipeline Wiring">
+                            </div>
+                            <div class="form-group">
+                                <label for="doc-category">Storage Category</label>
+                                <select id="doc-category">
+                                    <option value="Wiring & Pipelines">Wiring & Pipelines</option>
+                                    <option value="Bills & Invoices">Bills & Invoices</option>
+                                    <option value="Cash Records">Cash Records</option>
+                                    <option value="Other Documents">Other Documents</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block"><i class="fa-solid fa-upload"></i> Save to Cloud Storage</button>
+                    </form>
+
+                    <!-- Info/Quick Stats -->
+                    <div class="booking-info-sidebar">
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-circle-nodes text-cyan"></i></div>
+                            <div>
+                                <h4>Pipeline & Wiring Outlines</h4>
+                                <p>Store layouts, schematics, and connection specifications securely.</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon"><i class="fa-solid fa-lock text-amber"></i></div>
+                            <div>
+                                <h4>Full Data Privacy</h4>
+                                <p>All documents are encrypted and stored in your isolated local browser cloud storage.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document Gallery Container -->
+                <div class="section-header flex-header" style="margin-top: 3rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <h3>My Stored Documents</h3>
+                        <p class="section-desc">Filter and manage files.</p>
+                    </div>
+                    <!-- Filter Controls -->
+                    <div class="vault-tabs-nav" id="doc-filter-tabs" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">
+                        <button class="vault-sub-tab active filter-doc-tab" data-filter="all">All Files</button>
+                        <button class="vault-sub-tab filter-doc-tab" data-filter="Wiring & Pipelines">Wiring & Pipelines</button>
+                        <button class="vault-sub-tab filter-doc-tab" data-filter="Bills & Invoices">Bills & Invoices</button>
+                        <button class="vault-sub-tab filter-doc-tab" data-filter="Cash Records">Cash Records</button>
+                    </div>
+                </div>
+
+                <div class="tenders-grid" id="cloud-docs-list">
+                    <!-- File cards loaded dynamically -->
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ================= MODALS AND POPUPS ================= -->
+    
+    <!-- MODAL: SUBMIT B2B BID -->
+    <div class="modal-overlay" id="modal-b2b-bid">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Submit Commercial Proposal</h3>
+                <button class="modal-close" id="btn-close-bid-modal">&times;</button>
+            </div>
+            <form id="bid-modal-form" class="modal-form">
+                <input type="hidden" id="bid-tender-id">
+                <div class="form-group">
+                    <label for="bid-project-title">Project Title</label>
+                    <input type="text" id="bid-project-title" readonly class="readonly-input">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bid-amount">Your Proposal Bid ($)</label>
+                        <input type="number" id="bid-amount" required min="1" placeholder="12500">
+                    </div>
+                    <div class="form-group">
+                        <label for="bid-timeline">Estimated Timeline</label>
+                        <input type="text" id="bid-timeline" required placeholder="2 weeks">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bid-proposal">Proposal Details / Qualifications</label>
+                    <textarea id="bid-proposal" rows="4" required placeholder="Describe your experience, team size, tools available, and references..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Bid</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE/EDIT SECURE NOTE -->
+    <div class="modal-overlay" id="modal-vault-note">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Secure Private Note</h3>
+                <button class="modal-close" id="btn-close-note-modal">&times;</button>
+            </div>
+            <form id="note-modal-form" class="modal-form">
+                <input type="hidden" id="note-modal-id">
+                <div class="form-group">
+                    <label for="note-title">Title</label>
+                    <input type="text" id="note-title" required placeholder="Supplier Account Details">
+                </div>
+                <div class="form-group">
+                    <label for="note-content">Note Content</label>
+                    <textarea id="note-content" rows="6" required placeholder="Write sensitive details here..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Encrypt & Save</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: CREATE SECURE EXPENSE -->
+    <div class="modal-overlay" id="modal-vault-expense">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Add Vault Expense Record</h3>
+                <button class="modal-close" id="btn-close-expense-modal">&times;</button>
+            </div>
+            <form id="expense-modal-form" class="modal-form">
+                <div class="form-group">
+                    <label for="exp-desc">Expense Description</label>
+                    <input type="text" id="exp-desc" required placeholder="Distributor Cable Purchase">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="exp-amount">Amount ($)</label>
+                        <input type="number" id="exp-amount" min="0.01" step="0.01" required placeholder="320.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="exp-category">Category</label>
+                        <select id="exp-category">
+                            <option value="Tools & Equipment">Tools & Equipment</option>
+                            <option value="Vehicle & Fuel">Vehicle & Fuel</option>
+                            <option value="Permits & Insurance">Permits & Insurance</option>
+                            <option value="Inventory / Stock">Inventory / Stock</option>
+                            <option value="Office & Admin">Office & Admin</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="exp-date">Expense Date</label>
+                    <input type="date" id="exp-date" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Record Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- OTHER MODALS -->
+    <!-- MODAL: CREATE/EDIT JOB -->
+    <div class="modal-overlay" id="modal-job">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="job-modal-title">Create New Job</h3>
+                <button class="modal-close" id="btn-close-job-modal">&times;</button>
+            </div>
+            <form id="job-modal-form" class="modal-form">
+                <input type="hidden" id="job-modal-id">
+                <div class="form-group">
+                    <label for="job-client">Select Client</label>
+                    <select id="job-client" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="job-type">Service Type</label>
+                        <select id="job-type">
+                            <option value="Wiring & Rewiring">Wiring & Rewiring</option>
+                            <option value="Short Circuit / Outage">Short Circuit / Outage</option>
+                            <option value="Smart Home Installation">Smart Home Installation</option>
+                            <option value="Lighting & Fixtures">Lighting & Fixtures</option>
+                            <option value="Breaker Panel Upgrade">Breaker Panel Upgrade</option>
+                            <option value="Safety Inspection">Safety Inspection</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-urgency">Urgency</label>
+                        <select id="job-urgency">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="job-date">Job Date & Time</label>
+                        <input type="datetime-local" id="job-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="job-status">Job Status</label>
+                        <select id="job-status">
+                            <option value="pending">Pending Review</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="job-electrician">Assign Electrician</label>
+                    <select id="job-electrician"></select>
+                </div>
+                <div class="form-group">
+                    <label for="job-desc">Job Description / Scope of Work</label>
+                    <textarea id="job-desc" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Job Details</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD CLIENT -->
+    <div class="modal-overlay" id="modal-client">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Add Customer Profile</h3>
+                <button class="modal-close" id="btn-close-client-modal">&times;</button>
+            </div>
+            <form id="client-modal-form" class="modal-form">
+                <div class="form-group">
+                    <label for="client-name">Full Customer Name</label>
+                    <input type="text" id="client-name" required placeholder="Alice Vance">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="client-email">Email Address</label>
+                        <input type="email" id="client-email" required placeholder="alice@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">Phone Number</label>
+                        <input type="tel" id="client-phone" required placeholder="(555) 123-4567">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="client-address">Billing/Service Address</label>
+                    <input type="text" id="client-address" required placeholder="789 Pine Rd, Metro City, ST">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Add Customer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD/EDIT INVENTORY -->
+    <div class="modal-overlay" id="modal-inventory">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="inv-modal-title">Add Stock Material</h3>
+                <button class="modal-close" id="btn-close-inventory-modal">&times;</button>
+            </div>
+            <form id="inventory-modal-form" class="modal-form">
+                <input type="hidden" id="inv-modal-id">
+                <div class="form-group">
+                    <label for="inv-name">Material/Item Name</label>
+                    <input type="text" id="inv-name" required placeholder="12/2 Non-Metallic Romex Cable (100ft)">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inv-category">Category</label>
+                        <select id="inv-category">
+                            <option value="Wiring & Cables">Wiring & Cables</option>
+                            <option value="Breakers & Fuses">Breakers & Fuses</option>
+                            <option value="Outlets & Switches">Outlets & Switches</option>
+                            <option value="Lighting Fixtures">Lighting Fixtures</option>
+                            <option value="Tools & Tape">Tools & Tape</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inv-code">Item Code / SKU</label>
+                        <input type="text" id="inv-code" required placeholder="CB-15A-SINGLE">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inv-qty">Quantity in Stock</label>
+                        <input type="number" id="inv-qty" min="0" required placeholder="25">
+                    </div>
+                    <div class="form-group">
+                        <label for="inv-min-qty">Min Threshold (Restock Alert)</label>
+                        <input type="number" id="inv-min-qty" min="0" required placeholder="5">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="inv-cost">Unit Sell Price ($)</label>
+                    <input type="number" id="inv-cost" min="0" step="0.01" required placeholder="42.50">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Inventory Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: GENERATE/VIEW INVOICE -->
+    <div class="modal-overlay" id="modal-invoice">
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h3>Draft Job Invoice</h3>
+                <button class="modal-close" id="btn-close-invoice-modal">&times;</button>
+            </div>
+            
+            <div class="invoice-generator-layout">
+                <form id="invoice-form" class="modal-form flex-form">
+                    <input type="hidden" id="invoice-job-id">
+                    
+                    <h4>Invoice Details</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inv-form-client">Client</label>
+                            <input type="text" id="inv-form-client" readonly class="readonly-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-form-num">Invoice Number</label>
+                            <input type="text" id="inv-form-num" readonly class="readonly-input">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="inv-labor-hours">Labor Hours ($75/hr)</label>
+                            <input type="number" id="inv-labor-hours" min="0" step="0.5" value="1.0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="inv-tax">Tax Rate (%)</label>
+                            <input type="number" id="inv-tax" min="0" max="100" value="8.25" required>
+                        </div>
+                    </div>
+
+                    <div class="materials-billing-section">
+                        <h5>Materials Used from Inventory</h5>
+                        <div id="materials-added-list" class="materials-list-picker"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block mt-3"><i class="fa-solid fa-file-invoice"></i> Compile Invoice</button>
+                </form>
+
+                <!-- LIVE INVOICE PREVIEW -->
+                <div class="invoice-preview-panel glass-card" id="invoice-print-area">
+                    <div class="invoice-preview-header">
+                        <div class="inv-brand">
+                            <h2>SparkFlow Pro</h2>
+                            <p>Certified Electrical Contracting</p>
+                        </div>
+                        <div class="inv-meta">
+                            <h3>INVOICE</h3>
+                            <p id="preview-invoice-num">#SF-1000</p>
+                            <p id="preview-invoice-date">Date: 2026-06-14</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="inv-divider">
+
+                    <div class="invoice-parties">
+                        <div>
+                            <strong>Service Provider:</strong>
+                            <p>SparkFlow Electrical Service LLC</p>
+                            <p>100 Grid Avenue, Sector 5</p>
+                            <p>support@sparkflow.com</p>
+                        </div>
+                        <div>
+                            <strong>Billed To:</strong>
+                            <p id="preview-client-name">John Doe</p>
+                            <p id="preview-client-address">123 Main St</p>
+                            <p id="preview-client-phone">(555) 123-4567</p>
+                        </div>
+                    </div>
+
+                    <table class="preview-items-table">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Qty/Hrs</th>
+                                <th>Unit Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="preview-invoice-items"></tbody>
+                    </table>
+
+                    <div class="invoice-totals">
+                        <div class="totals-row">
+                            <span>Subtotal:</span>
+                            <span id="preview-subtotal">$0.00</span>
+                        </div>
+                        <div class="totals-row">
+                            <span>Tax:</span>
+                            <span id="preview-tax">$0.00</span>
+                        </div>
+                        <div class="totals-row grand-total">
+                            <span>Grand Total:</span>
+                            <span id="preview-grand-total">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="invoice-footer">
+                        <p>Thank you for choosing SparkFlow! Payment is due within 15 days.</p>
+                        <button class="btn btn-secondary btn-sm no-print" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Invoice</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating status alerts -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- JS Core -->
+    <script src="app.js"></script>
+</body>
+</html>
